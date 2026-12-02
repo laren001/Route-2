@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Listening practice</title>
+<style>
+:root{--bg:#EEF2F5;--card:#fff;--ink:#10212B;--mute:#5B6B76;--line:#D5DEE4;--red:#D8392B;--blue:#1C4E9D;--ok:#0E7A4F;color-scheme:light;padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1A22;--card:#16252F;--ink:#E8EEF2;--mute:#93A4AF;--line:#263945;--red:#F0675A;--blue:#6FA0F0;--ok:#4CC38A;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:600px;padding:0 16px calc(40px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--ink);font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.stripe{height:8px;margin:0 -16px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,transparent 14px 28px,var(--blue) 28px 42px,transparent 42px 56px)}
+h1{font:700 26px/1.1 Georgia,serif;margin:16px 0 4px}h2{font:700 18px Georgia,serif;margin:22px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.mute{color:var(--mute);font-size:14px}
+.q{padding:12px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}
+input,select,button{font:inherit;color:inherit}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-top:6px}
+button{border:0;border-radius:8px;padding:12px 16px;background:var(--ink);color:var(--bg);font-weight:600;min-height:44px}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.5}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ok{color:var(--ok)}.bad{color:var(--red)}.big{font:700 40px Georgia,serif}
+#st{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;font-weight:700;z-index:2}
+</style></head><body>
+<div class="stripe"></div>
+<h1>Listening practice</h1>
+<p class="mute"><a href="./">Back to Route</a> · Original material read by your phone's voice, not official IELTS audio. Plays once, like the real test. Use headphones and turn silent mode off.</p>
+<div id="app"></div>
+<script>
+var TS=[{title:"Section 1: booking a course",
+script:[
+["f","Good morning, Riverside Arts Centre. How can I help?"],
+["m","Hello, I'd like to book a place on a pottery course, please."],
+["f","Certainly. Can I take your name?"],
+["m","It's Daniel Hartley. That's H, A, R, T, L, E, Y."],
+["f","Thank you, Mr Hartley. And a contact number?"],
+["m","Yes. It's oh seven seven oh oh, nine oh oh, four five two. Sorry, I mean four six two at the end."],
+["f","Four six two. Got it. Which course would you like? We have a beginners' course on Tuesday evenings and an advanced one on Thursday mornings."],
+["m","I've never done any pottery, so the beginners' course, please. What time does it start?"],
+["f","It starts at half past six and finishes at half past eight."],
+["m","And how much is it?"],
+["f","It's one hundred and forty pounds for eight weeks. Members get a ten percent discount. Are you a member?"],
+["m","No, but my sister is. Does that count?"],
+["f","I'm afraid not. It has to be your own membership."],
+["m","That's fine. Do I need to bring anything?"],
+["f","Just an apron. The clay and tools are provided. Parking is free behind the building, but the car park closes at nine o'clock."],
+["m","Great. When is the first session?"],
+["f","The first session is on the fourteenth of January."],
+["m","Perfect. Thank you very much."]],
+qs:[
+{n:1,t:"gap",q:"Name: Daniel ___",a:["hartley"],x:"Spelled out letter by letter: H-A-R-T-L-E-Y."},
+{n:2,t:"gap",q:"Phone: 07700 900 ___",a:["462"],x:"He corrects himself: 'I mean four six two'. Take the final version."},
+{n:3,t:"gap",q:"Course day: Tuesday ___",a:["evening","evenings"],x:"Beginners' course is on Tuesday evenings."},
+{n:4,t:"gap",q:"Start time: ___",a:["6.30","6:30","18:30","6.30pm","6:30pm","half past six"],x:"'Half past six' = 6.30."},
+{n:5,t:"gap",q:"Cost for eight weeks: £___",a:["140","£140","one hundred and forty"],x:"One hundred and forty pounds."},
+{n:6,t:"gap",q:"Bring: an ___",a:["apron"],x:"'Just an apron'. Clay and tools are provided."},
+{n:7,t:"mcq",q:"Why can't he get the discount?",o:["A He is not a member himself.","B He booked too late.","C The offer has ended."],a:["a"],x:"His sister is a member, but it must be his own membership."},
+{n:8,t:"mcq",q:"Why does he choose the beginners' course?",o:["A Mornings suit him better.","B He has no pottery experience.","C It costs less."],a:["b"],x:"'I've never done any pottery.'"},
+{n:9,t:"mcq",q:"What is said about parking?",o:["A It is free but closes at nine.","B It is free all night.","C It costs two pounds."],a:["a"],x:"Free, but the car park closes at nine o'clock."},
+{n:10,t:"mcq",q:"The first session is on",o:["A 4 January.","B 14 January.","C 24 January."],a:["b"],x:"'The fourteenth of January.' Don't confuse fourteen and forty."}]},{title:"Section 1: joining a library",
+script:[
+["f","Welcome to Eastfield Library. Are you here to join?"],
+["m","Yes, I've just moved to the area."],
+["f","Lovely. Can I take your name?"],
+["m","Peter Calloway. That's C, A, L, L, O, W, A, Y."],
+["f","And your address?"],
+["m","Fourteen Mill Road. Mill is M, I, L, L."],
+["f","Thank you. Would you like standard membership, which is free, or premium at twelve pounds a year, which lets you borrow DVDs?"],
+["m","Just standard for now. I mainly want books and the study room."],
+["f","The study rooms must be booked in advance, and each booking lasts two hours."],
+["m","What are your opening hours on Saturday?"],
+["f","We open at nine and close at one o'clock on Saturdays. On weekdays we close at seven."],
+["m","How many books can I borrow?"],
+["f","Standard members can borrow six books for three weeks."],
+["m","Fine. Do I need to show anything?"],
+["f","Proof of address, such as a bank letter or a utility bill. Your driving licence won't do, because it has your old address."]],
+qs:[
+{n:1,t:"gap",q:"Name: Peter ___",a:["calloway"],x:"Spelled out: C-A-L-L-O-W-A-Y."},
+{n:2,t:"gap",q:"Address: 14 ___ Road",a:["mill"],x:"'Mill is M, I, L, L.'"},
+{n:3,t:"gap",q:"Membership type: ___",a:["standard"],x:"'Just standard for now.'"},
+{n:4,t:"gap",q:"Study room booking lasts ___ hours",a:["two","2"],x:"'Each booking lasts two hours.'"},
+{n:5,t:"gap",q:"Saturday closing time: ___",a:["1","one","1pm","1 pm","1.00","1:00","13:00","1.00pm"],x:"'Close at one o'clock on Saturdays.'"},
+{n:6,t:"gap",q:"Books standard members can borrow: ___",a:["six","6"],x:"'Six books for three weeks.'"},
+{n:7,t:"mcq",q:"Why does he choose standard membership?",o:["A He does not need to borrow DVDs.","B He wants a longer loan period.","C He only wants the study room."],a:["a"],x:"He mainly wants books and the study room, so premium's DVDs add nothing."},
+{n:8,t:"mcq",q:"What must he bring as proof of address?",o:["A His driving licence.","B A utility bill.","C His passport."],a:["b"],x:"Bank letter or utility bill. The licence has his old address."},
+{n:9,t:"mcq",q:"When does the library close on weekdays?",o:["A At one.","B At seven.","C At nine."],a:["b"],x:"'On weekdays we close at seven.'"},
+{n:10,t:"mcq",q:"How long can standard members keep books?",o:["A One week.","B Two weeks.","C Three weeks."],a:["c"],x:"'For three weeks.'"}]},{title:"Section 1: a cycling tour",
+script:[
+["f","Greenway Cycle Tours, Maria speaking."],
+["m","Hi, I'd like to ask about the weekend river tour."],
+["f","Of course. It leaves on Saturday mornings at quarter past eight from the harbour."],
+["m","How long is the ride?"],
+["f","About forty kilometres, with a stop for lunch. It usually takes six hours."],
+["m","What does it cost?"],
+["f","Thirty-five pounds. Bike hire is an extra eight pounds if you don't have your own."],
+["m","I'll need a bike. Is there an age limit?"],
+["f","Riders must be at least sixteen. Helmets are provided free."],
+["m","Good. Could I book for two people? My name is Sunil Narayan. That's N, A, R, A, Y, A, N."],
+["f","Thank you. And a phone number?"],
+["m","It's oh seven seven oh oh, nine oh oh, three one eight."],
+["f","We'll send a confirmation email. Please bring water and a waterproof jacket, because rain is forecast."]],
+qs:[
+{n:1,t:"gap",q:"Tour leaves on Saturday at ___",a:["8.15","8:15","8.15am","8:15am","quarter past eight"],x:"'Quarter past eight' = 8.15."},
+{n:2,t:"gap",q:"Distance: ___ kilometres",a:["forty","40"],x:"'About forty kilometres.'"},
+{n:3,t:"gap",q:"Tour price: £___",a:["35","thirty-five","thirty five"],x:"'Thirty-five pounds.'"},
+{n:4,t:"gap",q:"Bike hire costs an extra £___",a:["8","eight"],x:"'An extra eight pounds.'"},
+{n:5,t:"gap",q:"Name: Sunil ___",a:["narayan"],x:"Spelled out: N-A-R-A-Y-A-N."},
+{n:6,t:"gap",q:"Bring water and a ___ jacket",a:["waterproof"],x:"'A waterproof jacket.'"},
+{n:7,t:"mcq",q:"What is the minimum age?",o:["A Fourteen.","B Sixteen.","C Eighteen."],a:["b"],x:"'At least sixteen.'"},
+{n:8,t:"mcq",q:"Helmets are",o:["A free.","B two pounds.","C not provided."],a:["a"],x:"'Provided free.'"},
+{n:9,t:"mcq",q:"How long does the ride usually take?",o:["A Four hours.","B Six hours.","C Eight hours."],a:["b"],x:"'It usually takes six hours.'"},
+{n:10,t:"mcq",q:"Why bring a waterproof jacket?",o:["A Rain is forecast.","B The path is muddy.","C It is compulsory."],a:["a"],x:"'Because rain is forecast.'"}]}];var T=TS[0];
+var app=document.getElementById('app'),played=false,done=false,vs=[];
+function loadV(){vs=(speechSynthesis.getVoices()||[]).filter(function(v){return /^en/i.test(v.lang)})}
+if('speechSynthesis' in window){loadV();speechSynthesis.onvoiceschanged=loadV}
+function pick(g){var gb=vs.filter(function(v){return /GB|UK/i.test(v.lang)}),pool=gb.length?gb:vs,re=g=='f'?/kate|serena|stephanie|martha|fiona|female|samantha|karen/i:/daniel|arthur|oliver|male|alex|rishi/i;return pool.filter(function(v){return re.test(v.name)})[0]||pool[g=='f'?0:pool.length-1]}
+function norm(s){return String(s||'').toLowerCase().replace(/[.\s]+$/,'').replace(/\s+/g,' ').trim()}
+function band(r){var t=[[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5]];for(var i=0;i<t.length;i++)if(r>=t[i][0])return t[i][1];return 2}
+function render(){var h='<h2>'+T.title+'</h2><div id="st">Read the questions, then start the audio.</div><div class="card">';
+ T.qs.forEach(function(q){h+='<div class="q"><strong>'+q.n+'.</strong> '+q.q.replace('___','<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>');if(q.o)h+='<br>'+q.o.join('<br>');
+  h+=q.t=='gap'?'<input id="a'+q.n+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Answer '+q.n+'">':'<select id="a'+q.n+'" aria-label="Answer '+q.n+'"><option value="">Choose</option><option>A</option><option>B</option><option>C</option></select>';h+='</div>'});
+ app.innerHTML=h+'</div><p class="mute">Questions 1–6: NO MORE THAN TWO WORDS AND/OR A NUMBER. The audio plays once and cannot be replayed.</p><button id="go">Start audio (plays once)</button> <button class="alt" id="sub">Submit</button>';
+ document.getElementById('go').onclick=go;document.getElementById('sub').onclick=finish}
+function go(){if(played)return;if(!('speechSynthesis' in window)){alert('This browser has no speech support. Try Safari.');return}
+ played=true;document.getElementById('go').disabled=true;var st=document.getElementById('st'),n=30;
+ var c=setInterval(function(){st.textContent='Audio starts in '+n+' seconds. Read the questions.';if(n--<=0){clearInterval(c);speak()}},1000)}
+function speak(){var st=document.getElementById('st');st.textContent='Listening. Answer as you hear it.';speechSynthesis.cancel();
+ T.script.forEach(function(l,i){var u=new SpeechSynthesisUtterance(l[1]),v=pick(l[0]);u.lang='en-GB';if(v)u.voice=v;u.rate=.92;u.pitch=l[0]=='f'?1.1:.85;
+  if(i==T.script.length-1)u.onend=function(){st.textContent='Audio finished. Check your answers, then submit.'};speechSynthesis.speak(u)})}
+function finish(){if(done)return;done=true;speechSynthesis.cancel();var raw=0,rows='';
+ T.qs.forEach(function(q){var u=document.getElementById('a'+q.n).value,ok=q.a.indexOf(norm(u))>-1;if(ok)raw++;
+  rows+='<div class="q"><strong>'+q.n+'.</strong> <span class="'+(ok?'ok':'bad')+'">'+(ok?'Correct':'Wrong')+'</span> · Your answer: '+(u?u.replace(/</g,'&lt;'):'<em>blank</em>')+(ok?'':' · Correct: <strong>'+q.a[0]+'</strong>')+'<div class="mute">'+q.x+'</div></div>'});
+ var est=band(Math.round(raw/T.qs.length*40));
+ app.innerHTML='<h2>Result</h2><div class="card"><div class="big">'+raw+'/'+T.qs.length+'</div><p>Estimated band <strong>'+est.toFixed(1)+'</strong> if scaled to a 40-question test. Rough guide only: 10 questions is a small sample.</p><button id="log">Log to Route</button> <button class="alt" onclick="played=false;done=false;render()">Retry</button></div><h2>Review</h2><div class="card">'+rows+'</div><h2>Script</h2><div class="card">'+T.script.map(function(l){return'<p><strong>'+(l[0]=='f'?'Woman':'Man')+':</strong> '+l[1]+'</p>'}).join('')+'</div>';
+ document.getElementById('log').onclick=function(){try{var s=JSON.parse(localStorage.getItem('route-v1'))||{};s.mocks=s.mocks||[];s.deps=s.deps||[];s.drills=s.drills||{};s.chk=s.chk||{};s.f=s.f||{target:9600,tuition:0,rate:1570,date:'2027-12-15'};s.mocks.push({sec:'Listening',band:est,weak:'',note:T.title+', '+raw+'/'+T.qs.length+' (estimate, short set)',date:new Date().toLocaleDateString('en-CA')});localStorage.setItem('route-v1',JSON.stringify(s));this.textContent='Logged'}catch(e){this.textContent='Could not log'}};window.scrollTo(0,0)}
+var sl=document.createElement('select');sl.setAttribute('aria-label','Choose exam');sl.style.cssText='width:100%;padding:11px;margin:0 0 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;font:inherit';TS.forEach(function(t,i){var o=document.createElement('option');o.value=i;o.textContent='Exam '+(i+1)+': '+t.title;sl.appendChild(o)});sl.onchange=function(){if('speechSynthesis' in window)speechSynthesis.cancel();T=TS[+sl.value];played=false;done=false;render()};app.parentNode.insertBefore(sl,app);
+render();
+</script></body></html>

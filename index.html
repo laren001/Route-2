@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Route</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Route">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#10212B">
+<style>
+:root{--bg:#EEF2F5;--card:#fff;--ink:#10212B;--mute:#5B6B76;--line:#D5DEE4;--red:#D8392B;--blue:#1C4E9D;--ok:#0E7A4F;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1A22;--card:#16252F;--ink:#E8EEF2;--mute:#93A4AF;--line:#263945;--red:#F0675A;--blue:#6FA0F0;--ok:#4CC38A;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif}
+:root{padding-top:env(safe-area-inset-top,0px)}
+body{padding:0 16px calc(84px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto}
+.stripe{height:8px;margin:0 -16px;background:repeating-linear-gradient(135deg,var(--red) 0 14px,transparent 14px 28px,var(--blue) 28px 42px,transparent 42px 56px)}
+header{padding:18px 0 6px}
+h1{font:700 30px/1.1 Georgia,"Times New Roman",serif;margin:0}
+.sub{color:var(--mute);margin:4px 0 0;font-size:14px}
+h2{font:700 19px/1.2 Georgia,serif;margin:22px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.sec{margin-bottom:14px}
+.sec:last-child{margin-bottom:0}
+.bar{position:relative;height:12px;background:var(--line);border-radius:6px;margin-top:6px;overflow:visible}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--blue)}
+.bar b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.big{font:700 34px/1 Georgia,serif}
+.mute{color:var(--mute);font-size:14px}
+label{display:block;font-size:14px;color:var(--mute);margin:10px 0 4px}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+button{border:0;border-radius:8px;padding:12px 16px;background:var(--ink);color:var(--bg);font-weight:600;min-height:44px}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.x{background:none;color:var(--mute);padding:6px 10px;min-height:0;font-size:20px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.list>div{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px solid var(--line);align-items:center}
+.list>div:first-child{border-top:0}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.chk:first-child{border-top:0}
+.chk input{width:24px;height:24px;margin:0;flex:none}
+.chk.done span{text-decoration:line-through;color:var(--mute)}
+.when{display:block;font-size:13px;color:var(--mute)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tab{flex:1;text-align:center;padding:14px 4px;font-weight:600;color:var(--mute);background:none;border:0;border-radius:0;min-height:52px}
+.tab[aria-selected=true]{color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
+.pane{display:none}.pane.on{display:block}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;border:1px solid var(--line);font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header>
+  <h1>Route</h1>
+  <p class="sub" id="sub"></p>
+</header>
+
+<main>
+<section class="pane on" id="p-ielts">
+  <h2>Where your bands stand</h2>
+  <div class="card" id="bands"></div>
+  <p style="margin:16px 0 0"><a href="practice.html" style="display:inline-block;padding:12px 16px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;min-height:44px">Open reading practice</a> <a href="listening.html" style="display:inline-block;padding:12px 16px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;min-height:44px;margin-left:8px">Listening practice</a> <a href="speaking.html" style="display:inline-block;padding:12px 16px;border-radius:8px;background:var(--blue);color:#fff;font-weight:600;text-decoration:none;min-height:44px;margin-top:8px">Speaking practice</a></p>
+  <h2>Log a mock</h2>
+  <div class="card">
+    <div class="grid">
+      <div><label for="m-sec">Section</label><select id="m-sec"><option>Reading</option><option>Listening</option><option>Writing</option><option>Speaking</option></select></div>
+      <div><label for="m-band">Band</label><select id="m-band"></select></div>
+    </div>
+    <label for="m-weak">Where you lost marks</label>
+    <select id="m-weak"><option value="">Not sure yet</option><option>True/False/Not Given</option><option>Matching headings</option><option>Summary completion</option><option>Multiple choice</option><option>Short answer</option><option>Timing</option><option>Vocabulary</option></select>
+    <label for="m-note">Note (optional)</label>
+    <input id="m-note" placeholder="Site, passage, what went wrong">
+    <p style="margin:14px 0 0"><button id="m-add">Save mock</button></p>
+  </div>
+  <h2>True/False/Not Given drill</h2>
+  <div class="card">
+    <div class="row"><div><div class="big" id="d-today">0</div><div class="mute">statements today</div></div><div class="mute" id="d-streak"></div></div>
+    <p style="margin:14px 0 0"><button id="d-add">Add 10</button> <button class="alt" id="d-sub">Undo 10</button></p>
+  </div>
+  <h2>History</h2>
+  <div class="card list" id="hist"></div>
+</section>
+
+<section class="pane" id="p-money">
+  <h2>Funds target</h2>
+  <div class="card">
+    <div class="big" id="f-pct">0%</div>
+    <div class="bar"><i id="f-bar" style="width:0"></i></div>
+    <p class="mute" id="f-text" style="margin:10px 0 0"></p>
+  </div>
+  <div class="card">
+    <div class="grid">
+      <div><label for="f-target">Proof of funds (€)</label><input id="f-target" type="number" inputmode="decimal"></div>
+      <div><label for="f-tuition">Tuition to cover (€)</label><input id="f-tuition" type="number" inputmode="decimal"></div>
+      <div><label for="f-rate">₦ per €</label><input id="f-rate" type="number" inputmode="decimal"></div>
+      <div><label for="f-date">Need it by</label><input id="f-date" type="date"></div>
+    </div>
+    <p class="mute" style="margin:10px 0 0">Finland needs the money in your own account. Set tuition to 0 if you expect a full waiver. Update the rate when it moves.</p>
+  </div>
+  <h2>Add a deposit</h2>
+  <div class="card">
+    <div class="grid">
+      <div><label for="s-amt">Amount (₦)</label><input id="s-amt" type="number" inputmode="decimal"></div>
+      <div><label for="s-note">Note</label><input id="s-note" placeholder="Source"></div>
+    </div>
+    <p style="margin:14px 0 0"><button id="s-add">Save deposit</button></p>
+  </div>
+  <div class="card list" id="deps"></div>
+</section>
+
+<section class="pane" id="p-plan">
+  <h2>Checklist</h2>
+  <div class="card" id="plan"></div>
+  <h2>Back up your data</h2>
+  <div class="card">
+    <p class="mute" style="margin-top:0">Data lives in this browser only. Copy a backup now and then.</p>
+    <button id="b-copy">Copy backup</button> <button class="alt" id="b-paste">Restore from backup</button>
+  </div>
+</section>
+</main>
+
+<nav role="tablist">
+  <button class="tab" role="tab" data-t="ielts" aria-selected="true">IELTS</button>
+  <button class="tab" role="tab" data-t="money" aria-selected="false">Funds</button>
+  <button class="tab" role="tab" data-t="plan" aria-selected="false">Plan</button>
+</nav>
+
+<script>
+var KEY='route-v1', TARGET=6.5;
+var PLAN=[
+ ['pp','Apply for your passport','Now'],
+ ['tr','Request official transcripts','Dec 2026'],
+ ['ny','Confirm your NYSC mobilisation date','Dec 2026'],
+ ['bl','Baseline mocks in all four IELTS sections','Dec 2026'],
+ ['sl','Shortlist 8–10 programmes across Germany, Finland and Erasmus Mundus','Jan–Mar 2027'],
+ ['em','Send the Helsinki professor email','Jan–Mar 2027'],
+ ['sb','Verify the SBBE deadline and whether its stipend counts as proof of funds','Q1 2027'],
+ ['de','Confirm the German blocked amount and the declaration-of-commitment route','Q1 2027'],
+ ['bk','Book IELTS after three mocks at 6.5 or higher','NYSC year'],
+ ['ie','Sit IELTS, leaving room for one retake','By Oct 2027'],
+ ['fi','Finland and Erasmus Mundus applications','Dec 2027–Feb 2028'],
+ ['ge','Germany applications: uni-assist VPD first','Mar–Jul 2028']
+];
+var S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+ S=S||{};S.mocks=S.mocks||[];S.deps=S.deps||[];S.drills=S.drills||{};S.chk=S.chk||{};
+ S.f=S.f||{target:9600,tuition:0,rate:1570,date:'2027-12-15'}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function today(){return new Date().toLocaleDateString('en-CA')}
+function ngn(n){return '₦'+Math.round(n).toLocaleString('en-NG')}
+
+function renderIelts(){
+ var h='';
+ ['Reading','Listening','Writing','Speaking'].forEach(function(s){
+  var m=S.mocks.filter(function(x){return x.sec===s});
+  var last=m.length?m[m.length-1].band:null;
+  var gap=last===null?'No mock yet':(last>=TARGET?'At target':(TARGET-last).toFixed(1)+' below target');
+  h+='<div class="sec"><div class="row"><strong>'+s+'</strong><span class="mute">'+(last===null?'–':'Latest '+last.toFixed(1))+' · '+gap+'</span></div><div class="bar"><i style="width:'+((last||0)/9*100)+'%"></i><b style="left:'+(TARGET/9*100)+'%"></b></div></div>';
+ });
+ $('bands').innerHTML=h+'<p class="mute" style="margin:12px 0 0">Red line is band '+TARGET.toFixed(1)+'. No section should fall below 6.0.</p>';
+ var weak={};S.mocks.forEach(function(x){if(x.weak)weak[x.weak]=(weak[x.weak]||0)+1});
+ var top=Object.keys(weak).sort(function(a,b){return weak[b]-weak[a]})[0];
+ var hist=S.mocks.slice().reverse().map(function(x){var i=S.mocks.indexOf(x);
+  return '<div><div><strong>'+x.sec+' '+x.band.toFixed(1)+'</strong> <span class="mute">'+x.date+'</span>'+(x.weak?'<span class="when">Lost marks: '+esc(x.weak)+'</span>':'')+(x.note?'<span class="when">'+esc(x.note)+'</span>':'')+'</div><button class="x" data-del-mock="'+i+'" aria-label="Delete mock">×</button></div>'}).join('');
+ $('hist').innerHTML=(top?'<div class="mute">Most common weak spot: <strong>'+esc(top)+'</strong> ('+weak[top]+' mocks)</div>':'')+(hist||'<div class="mute">Log your first mock above, then check which question type keeps costing you marks.</div>');
+ var d=S.drills[today()]||0;$('d-today').textContent=d;
+ var st=0,dt=new Date();if(!d)dt.setDate(dt.getDate()-1);
+ while((S.drills[dt.toLocaleDateString('en-CA')]||0)>0){st++;dt.setDate(dt.getDate()-1)}
+ $('d-streak').textContent=st?st+'-day streak':'No streak yet';
+}
+
+function renderMoney(){
+ var f=S.f,totalE=(+f.target||0)+(+f.tuition||0),total=totalE*(+f.rate||0);
+ var saved=S.deps.reduce(function(a,x){return a+x.amt},0),rem=Math.max(0,total-saved);
+ var pct=total?Math.min(100,saved/total*100):0;
+ var days=f.date?Math.ceil((new Date(f.date)-new Date(today()))/864e5):0,mo=Math.max(1,Math.ceil(days/30.4));
+ $('f-pct').textContent=Math.round(pct)+'%';$('f-bar').style.width=pct+'%';
+ $('f-text').innerHTML='Target '+ngn(total)+' (€'+totalE.toLocaleString()+'). Saved '+ngn(saved)+'. Left '+ngn(rem)+'.<br>'+(days>0?(rem?'Save <strong>'+ngn(rem/mo)+'</strong> a month for '+mo+' months.':'You have reached the target.'):'The date has passed. Set a new one.');
+ ['target','tuition','rate','date'].forEach(function(k){if(document.activeElement!==$('f-'+k))$('f-'+k).value=f[k]});
+ $('deps').innerHTML=S.deps.slice().reverse().map(function(x){var i=S.deps.indexOf(x);return '<div><div><strong>'+ngn(x.amt)+'</strong> <span class="mute">'+x.date+'</span>'+(x.note?'<span class="when">'+esc(x.note)+'</span>':'')+'</div><button class="x" data-del-dep="'+i+'" aria-label="Delete deposit">×</button></div>'}).join('')||'<div class="mute">No deposits yet. Add each amount as it lands in your own account.</div>';
+}
+
+function renderPlan(){
+ var n=PLAN.filter(function(p){return S.chk[p[0]]}).length;
+ $('plan').innerHTML=PLAN.map(function(p){var on=S.chk[p[0]];
+  return '<label class="chk'+(on?' done':'')+'" style="margin:0;color:inherit;font-size:16px"><input type="checkbox" data-chk="'+p[0]+'"'+(on?' checked':'')+'><span>'+esc(p[1])+'<small class="when">'+p[2]+'</small></span></label>'}).join('');
+ $('sub').textContent=n+' of '+PLAN.length+' steps done';
+}
+function renderAll(){renderIelts();renderMoney();renderPlan()}
+
+(function init(){
+ load();
+ var b='';for(var v=4;v<=9;v+=.5)b+='<option'+(v===6?' selected':'')+'>'+v.toFixed(1)+'</option>';$('m-band').innerHTML=b;
+ document.querySelectorAll('.tab').forEach(function(t){t.onclick=function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected',x===t)});
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.toggle('on',p.id==='p-'+t.dataset.t)});window.scrollTo(0,0)}});
+ $('m-add').onclick=function(){S.mocks.push({sec:$('m-sec').value,band:parseFloat($('m-band').value),weak:$('m-weak').value,note:$('m-note').value.trim(),date:today()});$('m-note').value='';save();renderIelts()};
+ $('d-add').onclick=function(){S.drills[today()]=(S.drills[today()]||0)+10;save();renderIelts()};
+ $('d-sub').onclick=function(){S.drills[today()]=Math.max(0,(S.drills[today()]||0)-10);save();renderIelts()};
+ $('s-add').onclick=function(){var a=parseFloat($('s-amt').value);if(!a||a<=0){$('s-amt').focus();return}S.deps.push({amt:a,note:$('s-note').value.trim(),date:today()});$('s-amt').value='';$('s-note').value='';save();renderMoney()};
+ ['target','tuition','rate','date'].forEach(function(k){$('f-'+k).oninput=function(){S.f[k]=this.value;save();renderMoney()}});
+ document.body.addEventListener('click',function(e){var t=e.target;
+  if(t.dataset.delMock){S.mocks.splice(+t.dataset.delMock,1);save();renderIelts()}
+  if(t.dataset.delDep){S.deps.splice(+t.dataset.delDep,1);save();renderMoney()}});
+ document.body.addEventListener('change',function(e){var t=e.target;if(t.dataset.chk){S.chk[t.dataset.chk]=t.checked;save();renderPlan()}});
+ $('b-copy').onclick=function(){var s=JSON.stringify(S);(navigator.clipboard?navigator.clipboard.writeText(s):Promise.reject()).then(function(){$('b-copy').textContent='Copied'}).catch(function(){prompt('Copy this backup:',s)})};
+ $('b-paste').onclick=function(){var s=prompt('Paste your backup here:');if(!s)return;try{var o=JSON.parse(s);if(!o.mocks||!o.f)throw 0;S=o;save();load();renderAll()}catch(e){alert('That backup could not be read. Copy it again in full.')}};
+ renderAll();
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>
